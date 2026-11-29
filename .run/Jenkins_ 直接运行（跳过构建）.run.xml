@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Jenkins: 直接运行（跳过构建）" type="JarApplication">
+    <option name="JAR_PATH" value="$PROJECT_DIR$/war/target/jenkins.war" />
+    <option name="VM_PARAMETERS" value="-Djava.util.logging.config.file=&quot;$PROJECT_DIR$/dev-config/idea-logging.properties&quot;" />
+    <option name="PROGRAM_PARAMETERS" value="--prefix=/jenkins" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <option name="ALTERNATIVE_JRE_PATH" value="corretto-21" />
+    <envs>
+      <env name="JENKINS_HOME" value="$PROJECT_DIR$/war/work" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

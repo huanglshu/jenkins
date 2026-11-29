@@ -9,6 +9,9 @@ work
 !/.idea/icon.svg
 !/.idea/.name
 !/.idea/encodings.xml
+
+# Shared IntelliJ run configurations
+!/.run/*.run.xml
 out
 
 # Eclipse and VSCode project files

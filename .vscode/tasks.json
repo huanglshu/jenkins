@@ -38,6 +38,7 @@
         "-MavenExecutable", "${config:maven.executable.path}",
         "-am", "-pl", "war,bom", "-Pquick-build",
         "-Dskip.frontend=true",
+        "-Dmaven.test.skip=true",
         "install"
       ],
       "options": {
