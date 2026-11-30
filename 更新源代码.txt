@@ -7,6 +7,6 @@ git fetch --tags upstream
 推送标签到你的 GitHub Fork：
 git push origin --tags
 合并原仓库的更改（如果需要）：
-git merge upstream/main
+git merge upstream/master
 基础推送（本地 main → 远程 main）
-git push --force-with-lease origin main
+git push --force-with-lease origin master
