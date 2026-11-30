@@ -249,6 +249,27 @@ public abstract class Lifecycle {
      */
     public void onReady() {
         LOGGER.log(Level.INFO, "Jenkins is fully up and running");
+        LOGGER.log(Level.INFO, "Jenkins URL: {0}", getAccessUrl());
+    }
+
+    private static @CheckForNull String getAccessUrl() {
+        String rootUrl = Jenkins.get().getRootUrl();
+        if (rootUrl != null) {
+            return rootUrl;
+        }
+
+        String contextPath = Jenkins.get().getServletContext().getContextPath();
+        if (contextPath == null) {
+            contextPath = "";
+        } else if (!contextPath.isEmpty() && !contextPath.startsWith("/")) {
+            contextPath = "/" + contextPath;
+        }
+        if (!contextPath.isEmpty() && !contextPath.endsWith("/")) {
+            contextPath += "/";
+        }
+
+        String encodedContextPath = contextPath.replace(" ", "%20");
+        return "http://localhost:8080" + encodedContextPath;
     }
 
     /**
@@ -338,9 +359,9 @@ public abstract class Lifecycle {
                 String p = SystemProperties.getString("hudson.lifecycle");
                 try {
                     INSTANCE = (Lifecycle) Jenkins.get().getPluginManager().uberClassLoader.loadClass(p).getConstructor().newInstance();
-                    LOGGER.fine(() -> "Updated to " + INSTANCE);
+                    Lifecycle.LOGGER.fine(() -> "Updated to " + INSTANCE);
                 } catch (Exception | LinkageError x) {
-                    LOGGER.log(Level.WARNING, x, () -> "Failed to load " + p + "; using fallback exit lifecycle");
+                    Lifecycle.LOGGER.log(Level.WARNING, x, () -> "Failed to load " + p + "; using fallback exit lifecycle");
                 }
             }
         }
